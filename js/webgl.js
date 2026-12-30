@@ -3715,9 +3715,9 @@ function webgl_primitive_stars(args){
         'height_limit': 1,
         'point_size': 500,
         'prefix': entity_id_count,
-        'radius': 250,
+        'radius': 100,
         'range': 100,
-        'stars': 100,
+        'stars': 999,
       },
     });
     const prefab_args = webgl_prefab_args(args);
@@ -3727,7 +3727,7 @@ function webgl_primitive_stars(args){
         const theta = Math.random() * 6.283185307179586;
         const phi = Math.acos(1 - 2 * Math.random());
         const sin_phi = Math.sin(phi);
-        const radius = args.radius - Math.random() * args.range;
+        const radius = args.radius + (args.range === 0 ? 0 : Math.random() * args.range);
         const star_y = radius * sin_phi * Math.sin(theta);
         if(star_y < radius - radius * 2 * args.height_limit){
             continue;
