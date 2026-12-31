@@ -2453,11 +2453,7 @@ function webgl_logic_entity(entity){
     if(entity.light_range > 0){
         const position = webgl_get_position(entity);
         webgl_shader_light_color.push(...entity.light_color);
-        webgl_shader_light_position.push(
-          position.x,
-          position.y,
-          position.z
-        );
+        webgl_shader_light_position.push(position.x, position.y, position.z);
         webgl_shader_light_range.push(entity.light_range);
     }
     if(entity.area?.particle
@@ -3201,12 +3197,7 @@ function webgl_primitive_area(args){
                 );
 
                 if(area.color.length === 0){
-                    colors.push(
-                      Math.random(),
-                      Math.random(),
-                      Math.random(),
-                      1
-                    );
+                    colors.push(Math.random(), Math.random(), Math.random(), 1);
                 }
             }
 
@@ -3741,12 +3732,7 @@ function webgl_primitive_stars(args){
     const star_colors = [...prefab_args.vertex_colors];
     if(prefab_args.vertex_colors.length === 0){
         for(let i = 0; i < args.stars; i++){
-            star_colors.push(
-              Math.random(),
-              Math.random(),
-              Math.random(),
-              1
-            );
+            star_colors.push(Math.random(), Math.random(), Math.random(), 1);
         }
     }
     webgl_entity_create({
@@ -4565,12 +4551,7 @@ function webgl_vertexcolorarray({
   vertexcount = 4,
 } = {}){
     if(colors.length === 0){
-        colors.push(
-          Math.random(),
-          Math.random(),
-          Math.random(),
-          1
-        );
+        colors.push(Math.random(), Math.random(), Math.random(), 1);
     }
 
     const color = [];
@@ -4578,13 +4559,7 @@ function webgl_vertexcolorarray({
         const index = colors[i * 4] !== void 0
           ? i * 4
           : 0;
-
-        color.push(
-          colors[index],
-          colors[index + 1],
-          colors[index + 2],
-          colors[index + 3]
-        );
+        color.push(colors[index], colors[index + 1], colors[index + 2], colors[index + 3]);
     }
     return color;
 }
